@@ -8,18 +8,10 @@ function H.load_defaults()
 end
 
 function H.should_center()
-    if not M.config.enable or vim.bo.buftype ~= "" then
-        return false
-    end
-    if vim.api.nvim_win_get_config(0).relative ~= "" then
-        return false
-    end
-
-    if H.skip_ft[vim.bo.filetype] then
-        return false
-    end
-
-    return true
+    return M.config.enable
+        and vim.bo.buftype == ""
+        and not H.skip_ft[vim.bo.filetype]
+        and vim.api.nvim_win_get_config(0).relative == ""
 end
 
 function M.setup(opts)
@@ -30,22 +22,23 @@ function M.setup(opts)
         H.skip_ft[ft] = true
     end
 
-    local function stay_centered()
+    local function stay_centered(insert_mode)
         if not H.should_center() then
             return
         end
 
         local cursor = vim.api.nvim_win_get_cursor(0)
-        local line, col = cursor[1], cursor[2]
-        local last_line = vim.b.last_line or line
+        local line = cursor[1]
 
-        if line ~= last_line then
-            vim.cmd "norm! zz"
-            vim.b.last_line = line
+        if line == vim.b.last_line then
+            return
+        end
 
-            if vim.api.nvim_get_mode().mode == "i" then
-                vim.api.nvim_win_set_cursor(0, { line, col })
-            end
+        vim.b.last_line = line
+        vim.cmd "norm! zz"
+
+        if insert_mode then
+            vim.api.nvim_win_set_cursor(0, cursor)
         end
     end
 
@@ -53,12 +46,14 @@ function M.setup(opts)
 
     vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
         group = stayCenter,
-        callback = stay_centered,
+        callback = function(ev)
+            stay_centered(ev.event == "CursorMovedI")
+        end,
     })
     vim.api.nvim_create_autocmd("BufEnter", {
         group = stayCenter,
         callback = function(ev)
-            if vim.api.nvim_buf_is_valid(ev.buf) and vim.bo[ev.buf].buftype == "" then
+            if M.config.enable and vim.bo[ev.buf].buftype == "" then
                 vim.b[ev.buf].last_line = vim.api.nvim_win_get_cursor(0)[1]
             end
         end,
