@@ -44,12 +44,19 @@ By default:
 ```
 
 # Usage
-The following functions can be called:
+Commands:
+* `:CenteredToggle`
+* `:CenteredEnable`
+* `:CenteredDisable`
+
+Lua API:
 ```lua
 require("centered").toggle()
 require("centered").enable()
 require("centered").disable()
 ```
+
+Run `:checkhealth centered` to verify your setup.
 
 # Credits
 Based on work by [Mak Arnautovic](https://github.com/arnamak)'s plugin [stay-centered.nvim](https://github.com/arnamak/stay-centered.nvim)

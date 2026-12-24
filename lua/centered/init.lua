@@ -51,6 +51,10 @@ function M.setup(opts)
         end,
     })
 
+    vim.api.nvim_create_user_command("CenteredToggle", M.toggle, { desc = "Toggle Centered" })
+    vim.api.nvim_create_user_command("CenteredEnable", M.enable, { desc = "Enable Centered" })
+    vim.api.nvim_create_user_command("CenteredDisable", M.disable, { desc = "Disable Centered" })
+
     local km = M.config.keymaps or {}
     if km.toggle then
         vim.keymap.set("n", km.toggle, M.toggle, { desc = "Toggle Centered" })
