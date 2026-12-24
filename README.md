@@ -19,6 +19,7 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim)
 ```lua
 {
     "AutofillMe/centered.nvim",
+    event = "VeryLazy",
     opts = {
         -- Your opts here or blank for default
     }
