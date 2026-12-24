@@ -4,7 +4,7 @@ Keeps your cursor vertically centered in the viewport across Normal and Insert m
 
 Built for modern Neovim (0.12+).
 
-# Install
+## Install
 Using `vim.pack`
 
 ```lua
@@ -28,7 +28,7 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```
 
-# Options
+## Options
 By default:
 
 ```lua
@@ -49,7 +49,14 @@ By default:
 }
 ```
 
-# Usage
+## Usage
+By default this plugins ships with the following keybind:
+```lua
+vim.keymap.set("n", "<leader>tc", "<cmd>CenteredToggle<CR>", { desc = "Toggle Centered" })
+```
+
+Along with the following functions:
+
 Commands:
 * `:CenteredToggle`
 * `:CenteredEnable`
@@ -64,5 +71,5 @@ require("centered").disable()
 
 Run `:checkhealth centered` to verify your setup.
 
-# Credits
+## Credits
 Based on work by [Mak Arnautovic](https://github.com/arnamak)'s plugin [stay-centered.nvim](https://github.com/arnamak/stay-centered.nvim)
