@@ -22,7 +22,7 @@ function M.setup(opts)
         H.skip_ft[ft] = true
     end
 
-    local function stay_centered(insert_mode)
+    local function stay_centered(ev)
         if not H.should_center() then
             return
         end
@@ -37,7 +37,7 @@ function M.setup(opts)
         vim.b.last_line = line
         vim.cmd "norm! zz"
 
-        if insert_mode then
+        if ev.event == "CursorMovedI" then
             vim.api.nvim_win_set_cursor(0, cursor)
         end
     end
@@ -46,9 +46,7 @@ function M.setup(opts)
 
     vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
         group = stayCenter,
-        callback = function(ev)
-            stay_centered(ev.event == "CursorMovedI")
-        end,
+        callback = stay_centered,
     })
     vim.api.nvim_create_autocmd("BufEnter", {
         group = stayCenter,
