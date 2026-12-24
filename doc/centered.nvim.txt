@@ -1,4 +1,4 @@
-*centered.nvim*                                               centered.nvim docs
+*centered.nvim*                     *centered*                  centered.nvim docs
 
 ==============================================================================
 Table of Contents                                   *centered-table-of-contents*
@@ -16,7 +16,7 @@ Table of Contents                                   *centered-table-of-contents*
 `centered.nvim` keeps your cursor vertically centered on the screen as you
 move across lines in Normal and Insert modes.
 
-                        For Neovim >= 0.12.0
+                            For Neovim >= 0.12.0
 
 ==============================================================================
 2. Setup & Options                                            *centered-options*
