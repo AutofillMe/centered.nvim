@@ -1,17 +1,17 @@
-*centered.nvim.txt*                                         centered.nvim docs
+*centered.nvim*                                               centered.nvim docs
 
 ==============================================================================
-Table of Contents                                 *centered-table-of-contents*
+Table of Contents                                   *centered-table-of-contents*
 
-1. Introduction                                        |centered-introduction|
-2. Setup & Options                                          |centered-options|
-3. Usage                                                        |centered-api|
-4. Keymaps                                                  |centered-keymaps|
-5. Health Check                                              |centered-health|
-6. Credits                                                  |centered-credits|
+1. Introduction                                          |centered-introduction|
+2. Setup & Options                                            |centered-options|
+3. Usage                                                          |centered-api|
+4. Keymaps                                                    |centered-keymaps|
+5. Health Check                                                |centered-health|
+6. Credits                                                    |centered-credits|
 
 ==============================================================================
-1. Introduction                                        *centered-introduction*
+1. Introduction                                          *centered-introduction*
 
 `centered.nvim` keeps your cursor vertically centered on the screen as you
 move across lines in Normal and Insert modes.
@@ -19,7 +19,7 @@ move across lines in Normal and Insert modes.
                         For Neovim >= 0.12.0
 
 ==============================================================================
-2. Setup & Options                                          *centered-options*
+2. Setup & Options                                            *centered-options*
 
 Call `require("centered").setup(opts)` in your configuration: >lua
 
@@ -52,53 +52,53 @@ Parameters ~
     or the entire `keymaps` table to `false` to disable.
 
 ==============================================================================
-3. Usage                                                        *centered-api*
+3. Usage                                                          *centered-api*
 
 Commands ~
 
-                                                             *:CenteredToggle*
+                                                               *:CenteredToggle*
 `:CenteredToggle`
     Toggle centering on or off.
 
-                                                             *:CenteredEnable*
+                                                               *:CenteredEnable*
 `:CenteredEnable`
     Enable centering.
 
-                                                            *:CenteredDisable*
+                                                              *:CenteredDisable*
 `:CenteredDisable`
     Disable centering.
 
 Lua Functions ~
 
-                                                           *centered.toggle()*
+                                                             *centered.toggle()*
 `require("centered").toggle()`
     Toggle centering on or off.
 
-                                                           *centered.enable()*
+                                                             *centered.enable()*
 `require("centered").enable()`
     Enable centering.
 
-                                                          *centered.disable()*
+                                                            *centered.disable()*
 `require("centered").disable()`
     Disable centering.
 
 ==============================================================================
-4. Keymaps                                                  *centered-keymaps*
+4. Keymaps                                                    *centered-keymaps*
 
 By default, `setup()` creates the following Normal-mode mapping:
 
     `<leader>tc`    Toggle centering (`require("centered").toggle()`)
 
 ==============================================================================
-5. Health Check                                              *centered-health*
+5. Health Check                                                *centered-health*
 
 Run `:checkhealth centered` to verify your Neovim version and confirm that
 `require("centered").setup()` has been called.
 
 ==============================================================================
-6. Credits                                                  *centered-credits*
+6. Credits                                                    *centered-credits*
 
 Based on work by Mak Arnautovic's plugin `stay-centered.nvim`:
-https://github.com
+https://github.com/arnamak/stay-centered.nvim
 
 vim:tw=78:ts=8:noet:ft=help:norl:
