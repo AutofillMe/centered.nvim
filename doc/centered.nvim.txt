@@ -21,21 +21,12 @@ move across lines in Normal and Insert modes.
 ==============================================================================
 2. Setup & Options                                            *centered-options*
 
-Call `require("centered").setup(opts)` in your configuration: >lua
+Call setup in your configuration: >lua
 
-    require("centered").setup({
-        enable = true,
-        notify = true,
-        skip_ft = { "TelescopePrompt", "nvim-tree", "lazy", "mason", "help" },
-        keymaps = {
-            toggle = "<leader>tc",
-            enable = false,
-            disable = false,
-        },
-    })
+    require("centered").setup {opts}
 <
 
-Parameters ~
+Options ~
 
 `enable` (boolean, default: `true`)
     Whether centering is active on startup.
