@@ -1,7 +1,8 @@
 # centered.nvim
-Keeps your cursor centered on the page
+Typewriter-style scrolling for Neovim.
+Keeps your cursor vertically centered in the viewport across Normal and Insert modes - lightweight, fast, and zero dependencies.
 
-Written and updated for modern Neovim versions 0.12+
+Built for modern Neovim (0.12+).
 
 # Install
 Using `vim.pack`
