@@ -73,3 +73,8 @@ Run `:checkhealth centered` to verify your setup.
 
 ## Credits
 Based on work by [Mak Arnautovic](https://github.com/arnamak)'s plugin [stay-centered.nvim](https://github.com/arnamak/stay-centered.nvim)
+
+## AI Disclaimer
+AI assistants were used to generate the helpdoc and checkhealth files, and used overall to help find bugs and optimize performance.
+
+Otherwise, all code is handwritten by me.
