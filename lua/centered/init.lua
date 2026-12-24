@@ -30,7 +30,7 @@ function M.setup(opts)
             vim.cmd.normal { "zz", bang = true }
             vim.b.last_line = line
 
-            if vim.fn.mode() == "i" then
+            if vim.api.nvim_get_mode().mode == "i" then
                 vim.api.nvim_win_set_cursor(0, { line, col })
             end
         end
@@ -40,7 +40,7 @@ function M.setup(opts)
 
     vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
         group = stayCenter,
-        callback = stay_centered()
+        callback = stay_centered
     })
     vim.api.nvim_create_autocmd("BufEnter", {
         group = stayCenter,
