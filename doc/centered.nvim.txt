@@ -46,18 +46,24 @@ Options ~
 3. Usage                                                          *centered-api*
 
 Commands ~
-
-                                                               *:CenteredToggle*
-`:CenteredToggle`
+>vim
+    :Centered enable|disable|toggle|status
+<
+                                                               *centered-toggle*
+`:Centered toggle`
     Toggle centering on or off.
 
-                                                               *:CenteredEnable*
-`:CenteredEnable`
+                                                               *centered-enable*
+`:Centered enable`
     Enable centering.
 
-                                                              *:CenteredDisable*
-`:CenteredDisable`
+                                                              *centered-disable*
+`:Centered disable`
     Disable centering.
+
+                                                               *centered-status*
+`:Centered status`
+    Uses `vim.notify` to print status of `centered.nvim`
 
 Lua Functions ~
 
@@ -72,6 +78,14 @@ Lua Functions ~
                                                             *centered.disable()*
 `require("centered").disable()`
     Disable centering.
+
+                                                             *centered.status()*
+`require("centered").is_enabled()`
+    Returns a boolean on whether the plugin is enabled for the buffer.
+
+                                                             *centered.center()*
+`require("centered").center()`
+    Manually centers the cursor.
 
 ==============================================================================
 4. Keymaps                                                    *centered-keymaps*

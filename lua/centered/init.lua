@@ -57,9 +57,33 @@ function M.setup(opts)
         end,
     })
 
-    vim.api.nvim_create_user_command("CenteredToggle", M.toggle, { desc = "Toggle Centered" })
-    vim.api.nvim_create_user_command("CenteredEnable", M.enable, { desc = "Enable Centered" })
-    vim.api.nvim_create_user_command("CenteredDisable", M.disable, { desc = "Disable Centered" })
+    vim.api.nvim_create_user_command("Centered", function(opt)
+        local cmds = {
+            ENABLE = "enable",
+            DISABLE = "disable",
+            TOGGLE = "toggle",
+            STATUS = "status",
+        }
+        local command = opt.args:lower()
+
+        if command == cmds.ENABLE then
+            M.enable()
+        elseif command == cmds.DISABLE then
+            M.disable()
+        elseif command == cmds.TOGGLE then
+            M.toggle()
+        elseif command == cmds.STATUS then
+            vim.notify("centered.nvim is " .. (M.config.enable and "ON" or "OFF"))
+        else
+            vim.notify("Usage: Centered enable|disable|toggle|status", vim.log.levels.ERROR)
+        end
+    end, {
+        nargs = 1,
+        complete = function()
+            return { "enable", "disable", "toggle", "status" }
+        end,
+        desc = "Control centered.nvim",
+    })
 
     local km = M.config.keymaps or {}
     if km.toggle then
@@ -99,6 +123,24 @@ function M.toggle()
         M.disable()
     else
         M.enable()
+    end
+end
+
+function M.is_enabled()
+    return M.config.enable
+end
+
+function M.center()
+    if H.should_center() then
+        local cursor = vim.api.nvim_win_get_cursor(0)
+        local line = cursor[1]
+
+        vim.b.last_line = line
+        vim.cmd "norm! zz"
+
+        if vim.api.nvim_get_mode().mode == "i" then
+            vim.api.nvim_win_set_cursor(0, cursor)
+        end
     end
 end
 
