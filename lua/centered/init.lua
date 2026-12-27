@@ -16,6 +16,7 @@ end
 
 function M.setup(opts)
     M.config = vim.tbl_deep_extend("force", H.load_defaults(), opts or {})
+    M.config.mouse_active = false
 
     H.skip_ft = {}
     for _, ft in ipairs(M.config.skip_ft or {}) do
@@ -23,7 +24,7 @@ function M.setup(opts)
     end
 
     local function stay_centered(ev)
-        if not H.should_center() then
+        if not H.should_center() or M.config.mouse_active then
             return
         end
 
@@ -95,6 +96,15 @@ function M.setup(opts)
     if km.disable then
         vim.keymap.set("n", km.disable, M.disable, { desc = "Disable Centered" })
     end
+
+    vim.keymap.set({ "n", "v" }, "<LeftDrag>", function()
+        M.config.mouse_active = true
+        return "<LeftDrag>"
+    end, { expr = true, replace_keycodes = true })
+    vim.keymap.set({ "n", "v" }, "<LeftRelease>", function()
+        M.config.mouse_active = false
+        return "<LeftRelease>"
+    end, { expr = true, replace_keycodes = true })
 end
 
 function M.enable()
