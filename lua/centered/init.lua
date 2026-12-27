@@ -24,7 +24,9 @@ function M.setup(opts)
     end
 
     local function stay_centered(ev)
-        if not H.should_center() or M.config.mouse_active then
+        if not H.should_center() then
+            return
+        elseif M.config.mouse_active then
             return
         end
 
