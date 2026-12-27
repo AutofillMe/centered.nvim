@@ -34,7 +34,9 @@ Options ~
 `notify` (boolean, default: `true`)
     Show a `vim.notify` message when toggling, enabling, or disabling.
 
-`skip_ft` (string[], default: `{ "TelescopePrompt", "nvim-tree", "lazy", "mason", "help" }`)
+`skip_ft` (string[], default: `{`
+        `"TelescopePrompt", "nvim-tree", "lazy", "mason", "help"`
+    `}`)
     List of filetypes where centering is disabled. Non-normal buffers
     (`buftype ~= ""`) are always skipped automatically.
 
