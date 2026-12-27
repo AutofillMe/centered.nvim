@@ -102,11 +102,11 @@ function M.setup(opts)
     vim.keymap.set({ "n", "v" }, "<LeftDrag>", function()
         M.config.mouse_active = true
         return "<LeftDrag>"
-    end, { expr = true, replace_keycodes = true })
+    end, { expr = true, replace_keycodes = true, desc = "centered.nvim helper" })
     vim.keymap.set({ "n", "v" }, "<LeftRelease>", function()
         M.config.mouse_active = false
         return "<LeftRelease>"
-    end, { expr = true, replace_keycodes = true })
+    end, { expr = true, replace_keycodes = true, desc = "centered.nvim helper" })
 end
 
 function M.enable()
