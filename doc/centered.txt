@@ -1,4 +1,4 @@
-*centered.nvim*                     *centered*                  centered.nvim docs
+*centered.nvim*                                               centered.nvim docs
 
 ==============================================================================
 Table of Contents                                   *centered-table-of-contents*
