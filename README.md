@@ -58,15 +58,18 @@ vim.keymap.set("n", "<leader>tc", "<cmd>CenteredToggle<CR>", { desc = "Toggle Ce
 Along with the following functions:
 
 Commands:
-* `:CenteredToggle`
-* `:CenteredEnable`
-* `:CenteredDisable`
+* `:Centered toggle`
+* `:Centered enable`
+* `:Centered disable`
+* `:Centered status`
 
 Lua:
 ```lua
 require("centered").toggle()
 require("centered").enable()
 require("centered").disable()
+require("centered").is_enabled()
+require("centered").center()
 ```
 
 Run `:checkhealth centered` to verify your setup.
