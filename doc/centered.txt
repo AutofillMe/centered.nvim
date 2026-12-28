@@ -83,7 +83,7 @@ Lua Functions ~
 
                                                              *centered.status()*
 `require("centered").is_enabled()`
-    Returns a boolean on whether the plugin is enabled for the buffer.
+    Returns a boolean indicating whether centered.nvim is enabled.
 
                                                              *centered.center()*
 `require("centered").center()`
