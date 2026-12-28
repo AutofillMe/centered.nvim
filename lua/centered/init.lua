@@ -41,7 +41,7 @@ function M.setup(opts)
         end
 
         vim.b.last_line = line
-        vim.cmd.normal({ "zz", bang = true })
+        vim.cmd.normal { "zz", bang = true }
 
         if ev.event == "CursorMovedI" then
             vim.api.nvim_win_set_cursor(0, cursor)
@@ -60,7 +60,7 @@ function M.setup(opts)
             vim.schedule(function()
                 if H.should_center() and vim.api.nvim_win_get_config(0).relative == "" then
                     vim.b[ev.buf].last_line = vim.api.nvim_win_get_cursor(0)[1]
-                    vim.cmd.normal({ "zz", bang = true })
+                    vim.cmd.normal { "zz", bang = true }
                 end
             end)
         end,
