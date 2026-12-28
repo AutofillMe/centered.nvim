@@ -54,10 +54,12 @@ function M.setup(opts)
     vim.api.nvim_create_autocmd("BufEnter", {
         group = stayCenter,
         callback = function(ev)
-            if M.config.enable and vim.bo[ev.buf].buftype == "" then
-                vim.b[ev.buf].last_line = vim.api.nvim_win_get_cursor(0)[1]
-                vim.cmd.normal({ "zz", bang = true })
-            end
+            vim.schedule(function()
+                if M.config.enable and vim.bo[ev.buf].buftype == "" then
+                    vim.b[ev.buf].last_line = vim.api.nvim_win_get_cursor(0)[1]
+                    vim.cmd.normal({ "zz", bang = true })
+                end
+            end)
         end,
     })
 
