@@ -11,7 +11,6 @@ function H.should_center()
     return M.config.enable
         and vim.bo.buftype == ""
         and not H.skip_ft[vim.bo.filetype]
-        and vim.api.nvim_win_get_config(0).relative == ""
 end
 
 function M.setup(opts)
@@ -34,6 +33,10 @@ function M.setup(opts)
         local line = cursor[1]
 
         if line == vim.b.last_line then
+            return
+        end
+
+        if vim.api.nvim_win_get_config(0).relative ~= "" then
             return
         end
 
