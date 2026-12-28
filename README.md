@@ -49,7 +49,7 @@ By default:
 }
 ```
 
-## Usage
+## API
 By default this plugins ships with the following keybind:
 ```lua
 vim.keymap.set("n", "<leader>tc", "<cmd>CenteredToggle<CR>", { desc = "Toggle Centered" })
@@ -62,7 +62,7 @@ Commands:
 * `:CenteredEnable`
 * `:CenteredDisable`
 
-Lua API:
+Lua:
 ```lua
 require("centered").toggle()
 require("centered").enable()
