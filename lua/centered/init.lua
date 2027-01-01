@@ -92,14 +92,12 @@ function M.setup(opts)
         vim.keymap.set("n", km.disable, M.disable, { desc = "Disable Centered" })
     end
 
-    vim.keymap.set({ "n", "v", "i" }, "<LeftDrag>", function()
-        H.mouse_active = true
-        return "<LeftDrag>"
-    end, { expr = true, replace_keycodes = true, desc = "centered.nvim helper" })
-    vim.keymap.set({ "n", "v", "i" }, "<LeftRelease>", function()
-        H.mouse_active = false
-        return "<LeftRelease>"
-    end, { expr = true, replace_keycodes = true, desc = "centered.nvim helper" })
+    for key, active in pairs { ["<LeftMouse"] = true, ["LeftDrag"] = true, ["<LeftRelease>"] = false } do
+        vim.keymap.set({ "n", "v", "i" }, key, function()
+            H.mouse_active = active
+            return key
+        end, { expr = true, replace_keycodes = true, desc = "centered.nvim helper" })
+    end
 end
 
 function M.enable()
