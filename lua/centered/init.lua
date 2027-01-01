@@ -26,14 +26,15 @@ function M.setup(opts)
     local function stay_centered(ev)
         if not H.should_center() then
             return
-        elseif H.mouse_active then
-            return
         end
 
         local cursor = vim.api.nvim_win_get_cursor(0)
         local line = cursor[1]
 
-        if line == vim.w.last_line then
+        if H.mouse_active then
+            vim.w.last_line = line
+            return
+        elseif line == vim.w.last_line then
             return
         end
 
