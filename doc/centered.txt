@@ -39,6 +39,7 @@ Options ~
     `}`)
     List of filetypes where centering is disabled. Non-normal buffers
     (`buftype ~= ""`) are always skipped automatically.
+    Setting this replaces the default list.
 
 `keymaps` (table | false)
     Default Normal-mode mappings created by `setup()`. Set an individual key
@@ -95,6 +96,10 @@ Lua Functions ~
 By default, `setup()` creates the following Normal-mode mapping:
 
     `<leader>tc`    Toggle centering (`require("centered").toggle()`)
+
+In the background, it also wraps `<LeftMouse>`, `<LeftDrag>`, and
+`<LeftRelease>` in Normal, Visual, and Insert mode mappings to facilitate the
+mouse-aware no-scroll behavior. The actual key behavior remains unchanged.
 
 ==============================================================================
 5. Health Check                                                *centered-health*
