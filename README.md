@@ -39,6 +39,7 @@ By default:
     notify = true,
     -- To find the filetype, open a file and run the command:
     -- :set filetype? (or :set ft?)
+    -- Setting this replaces the default list
     skip_ft = { "TelescopePrompt", "NvimTree", "lazy", "mason", "help" },
     -- Default keymaps, change as needed
     keymaps = {
@@ -54,6 +55,8 @@ By default this plugin ships with the following keybind:
 ```lua
 vim.keymap.set("n", "<leader>tc", "<cmd>Centered toggle<CR>", { desc = "Toggle Centered" })
 ```
+
+In the background, it also maps `<LeftMouse>`, `<LeftDrag>`, and `<LeftRelease>` to facilitate the mouse-aware no-scroll behavior.
 
 Along with the following functions:
 
