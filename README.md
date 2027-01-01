@@ -50,7 +50,7 @@ By default:
 ```
 
 ## API
-By default this plugins ships with the following keybind:
+By default this plugin ships with the following keybind:
 ```lua
 vim.keymap.set("n", "<leader>tc", "<cmd>Centered toggle<CR>", { desc = "Toggle Centered" })
 ```
