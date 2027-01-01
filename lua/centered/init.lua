@@ -56,7 +56,7 @@ function M.setup(opts)
         group = stayCenter,
         callback = function(ev)
             vim.schedule(function()
-                if H.should_center() and ev.buf == vim.api.nvim_get_current_buf() then
+                if not H.mouse_active and H.should_center() and ev.buf == vim.api.nvim_get_current_buf() then
                     vim.w.last_line = vim.api.nvim_win_get_cursor(0)[1]
                     vim.cmd.normal { "zz", bang = true }
                 end
@@ -98,6 +98,10 @@ function M.setup(opts)
             H.mouse_active = active
             return key
         end, { expr = true, desc = "centered.nvim helper" })
+    end
+
+    if M.config.enable then
+        vim.schedule(M.center)
     end
 end
 
