@@ -56,7 +56,7 @@ By default this plugin ships with the following keybind:
 vim.keymap.set("n", "<leader>tc", "<cmd>Centered toggle<CR>", { desc = "Toggle Centered" })
 ```
 
-In the background, it also maps `<LeftMouse>`, `<LeftDrag>`, and `<LeftRelease>` to facilitate the mouse-aware no-scroll behavior.
+In the background, it also wraps `<LeftMouse>`, `<LeftDrag>`, and `<LeftRelease>` to facilitate the mouse-aware no-scroll behavior.
 
 Along with the following functions:
 
