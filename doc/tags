@@ -12,6 +12,6 @@ centered-toggle	centered.txt	/*centered-toggle*
 centered.center()	centered.txt	/*centered.center()*
 centered.disable()	centered.txt	/*centered.disable()*
 centered.enable()	centered.txt	/*centered.enable()*
+centered.is_enabled()	centered.txt	/*centered.is_enabled()*
 centered.nvim	centered.txt	/*centered.nvim*
-centered.status()	centered.txt	/*centered.status()*
 centered.toggle()	centered.txt	/*centered.toggle()*
