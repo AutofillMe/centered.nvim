@@ -4,6 +4,19 @@ Keeps your cursor vertically centered in the viewport across Normal and Insert m
 
 Built for modern Neovim (0.12+).
 
+## Why?
+I started using [ThePrimeagen](https://github.com/theprimeagen)'s keymaps for `<C-d>`, `<C-u>`, `n/N`, etc.
+
+```lua
+vim.keymap.set("n", "n", "nzzzv")
+vim.keymap.set("n", "N", "Nzzzv")
+-- ...
+-- etc
+```
+
+I wanted more.  I wanted everything everywhere all at once.  However, since most
+ of the plugins that did this were out of date and buggy, I decided to make it myself.
+
 ## Install
 Using `vim.pack`
 
