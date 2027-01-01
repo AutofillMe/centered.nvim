@@ -102,9 +102,7 @@ function M.setup(opts)
         end, { expr = true, desc = "centered.nvim helper" })
     end
 
-    if M.config.enable then
-        vim.schedule(M.center)
-    end
+    vim.schedule(M.center)
 end
 
 function M.enable()
