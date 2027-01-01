@@ -96,7 +96,7 @@ function M.setup(opts)
         vim.keymap.set({ "n", "v", "i" }, key, function()
             H.mouse_active = active
             return key
-        end, { expr = true, replace_keycodes = true, desc = "centered.nvim helper" })
+        end, { expr = true, desc = "centered.nvim helper" })
     end
 end
 
