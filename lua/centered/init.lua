@@ -67,22 +67,12 @@ function M.setup(opts)
     })
 
     vim.api.nvim_create_user_command("Centered", function(opt)
-        local cmds = {
-            ENABLE = "enable",
-            DISABLE = "disable",
-            TOGGLE = "toggle",
-            STATUS = "status",
-        }
         local command = opt.args:lower()
 
-        if command == cmds.ENABLE then
-            M.enable()
-        elseif command == cmds.DISABLE then
-            M.disable()
-        elseif command == cmds.TOGGLE then
-            M.toggle()
-        elseif command == cmds.STATUS then
+        if command == "status" then
             vim.notify("centered.nvim is " .. (M.config.enable and "ON" or "OFF"))
+        elseif command == "enable" or command == "disable" or command == "toggle" then
+            M[command]()
         else
             vim.notify("Usage: Centered enable|disable|toggle|status", vim.log.levels.ERROR)
         end
