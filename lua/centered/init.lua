@@ -106,7 +106,7 @@ function M.enable()
 
     if H.should_center() then
         vim.w.last_line = vim.api.nvim_win_get_cursor(0)[1]
-        vim.cmd "norm! zz"
+        vim.cmd.normal { "zz", bang = true }
     end
 
     if M.config.notify then
@@ -140,7 +140,7 @@ function M.center()
         local line = cursor[1]
 
         vim.w.last_line = line
-        vim.cmd "norm! zz"
+        vim.cmd.normal { "zz", bang = true }
 
         if vim.api.nvim_get_mode().mode == "i" then
             vim.api.nvim_win_set_cursor(0, cursor)
