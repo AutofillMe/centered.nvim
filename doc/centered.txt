@@ -81,7 +81,7 @@ Lua Functions ~
 `require("centered").disable()`
     Disable centering.
 
-                                                             *centered.status()*
+                                                         *centered.is_enabled()*
 `require("centered").is_enabled()`
     Returns a boolean indicating whether centered.nvim is enabled.
 
