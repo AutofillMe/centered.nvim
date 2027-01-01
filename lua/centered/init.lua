@@ -56,7 +56,7 @@ function M.setup(opts)
         callback = function(ev)
             vim.schedule(function()
                 if H.should_center() and ev.buf == vim.api.nvim_get_current_buf() then
-                    vim.w[ev.win].last_line = vim.api.nvim_win_get_cursor(0)[1]
+                    vim.w.last_line = vim.api.nvim_win_get_cursor(0)[1]
                     vim.cmd.normal { "zz", bang = true }
                 end
             end)
@@ -92,7 +92,7 @@ function M.setup(opts)
         vim.keymap.set("n", km.disable, M.disable, { desc = "Disable Centered" })
     end
 
-    for key, active in pairs { ["<LeftMouse"] = true, ["LeftDrag"] = true, ["<LeftRelease>"] = false } do
+    for key, active in pairs { ["<LeftMouse>"] = true, ["<LeftDrag>"] = true, ["<LeftRelease>"] = false } do
         vim.keymap.set({ "n", "v", "i" }, key, function()
             H.mouse_active = active
             return key
