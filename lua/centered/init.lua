@@ -33,11 +33,11 @@ function M.setup(opts)
         local cursor = vim.api.nvim_win_get_cursor(0)
         local line = cursor[1]
 
-        if line == vim.b.last_line then
+        if line == vim.w.last_line then
             return
         end
 
-        vim.b.last_line = line
+        vim.w.last_line = line
         vim.cmd.normal { "zz", bang = true }
 
         if ev.event == "CursorMovedI" then
@@ -56,7 +56,7 @@ function M.setup(opts)
         callback = function(ev)
             vim.schedule(function()
                 if H.should_center() and ev.buf == vim.api.nvim_get_current_buf() then
-                    vim.b[ev.buf].last_line = vim.api.nvim_win_get_cursor(0)[1]
+                    vim.w[ev.win].last_line = vim.api.nvim_win_get_cursor(0)[1]
                     vim.cmd.normal { "zz", bang = true }
                 end
             end)
@@ -106,7 +106,7 @@ function M.enable()
     M.config.enable = true
 
     if H.should_center() then
-        vim.b.last_line = vim.api.nvim_win_get_cursor(0)[1]
+        vim.w.last_line = vim.api.nvim_win_get_cursor(0)[1]
         vim.cmd "norm! zz"
     end
 
@@ -140,7 +140,7 @@ function M.center()
         local cursor = vim.api.nvim_win_get_cursor(0)
         local line = cursor[1]
 
-        vim.b.last_line = line
+        vim.w.last_line = line
         vim.cmd "norm! zz"
 
         if vim.api.nvim_get_mode().mode == "i" then
