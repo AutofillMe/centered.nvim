@@ -106,6 +106,10 @@ function M.setup(opts)
 end
 
 function M.enable()
+    if M.config.enable then
+        return
+    end
+
     M.config.enable = true
 
     if H.should_center() then
@@ -118,6 +122,10 @@ function M.enable()
 end
 
 function M.disable()
+    if not M.config.enable then
+        return
+    end
+
     M.config.enable = false
 
     if M.config.notify then
