@@ -1,8 +1,8 @@
 # centered.nvim
 Typewriter-style scrolling for Neovim.
-Keeps your cursor vertically centered in the viewport across Normal and Insert modes - lightweight, fast, and zero dependencies.
+Keeps your cursor vertically centered in the viewport - lightweight, fast, and zero dependencies.
 
-Built for modern Neovim (0.12+).
+Built for modern versions of Neovim (0.12+).
 
 ## Why?
 I started using [ThePrimeagen](https://github.com/theprimeagen)'s keymaps for `<C-d>`, `<C-u>`, `n/N`, etc.
@@ -17,8 +17,16 @@ vim.keymap.set("n", "N", "Nzzzv")
 I wanted more.  I wanted everything everywhere all at once.  However, since most
  of the plugins that did this were out of date and buggy, I decided to make it myself.
 
+## Features
+- Keeps the cursor vertically centered.
+- Mouse-aware scrolling.
+- Configurable filetype exclusions.
+- Toggle, enable and disable commands.
+- Lua API for programmatic control.
+
 ## Install
-Using `vim.pack`
+
+### Using `vim.pack`
 
 ```lua
 vim.pack.add { "https://github.com/AutofillMe/centered.nvim" }
@@ -28,7 +36,7 @@ require("centered").setup {
 
 ```
 
-Using [lazy.nvim](https://github.com/folke/lazy.nvim)
+### Using [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
 {
@@ -74,10 +82,12 @@ In the background, it also wraps `<LeftMouse>`, `<LeftDrag>`, and `<LeftRelease>
 Along with the following functions:
 
 Commands:
-* `:Centered toggle`
-* `:Centered enable`
-* `:Centered disable`
-* `:Centered status`
+```lua
+:Centered toggle
+:Centered enable
+:Centered disable
+:Centered status
+```
 
 Lua:
 ```lua
@@ -94,6 +104,6 @@ Run `:checkhealth centered` to verify your setup.
 Based on work by [Mak Arnautovic](https://github.com/arnamak)'s plugin [stay-centered.nvim](https://github.com/arnamak/stay-centered.nvim)
 
 ## AI Disclaimer
-AI assistants were used to generate the helpdoc and checkhealth files, and used overall to help find bugs and optimize performance.
+AI assistants were used to generate the helpdoc and checkhealth files, and used to help find bugs and optimize performance.
 
 Otherwise, all code is handwritten by me.
